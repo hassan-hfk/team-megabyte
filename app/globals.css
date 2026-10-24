@@ -2,75 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-*, *::before, *::after {
-  box-sizing: border-box;
+/* ───────────────────────────────────────────────────────────
+   Team Megabyte — "Fight Night / Home Crowd" design system
+   Black & white first. Red (#E5322D) and Pakistan green
+   (#23A55A) are accents only — never large fills of body text.
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  --red: #e5322d;
+  --red-text: #ff4a3f;
+  --green: #23a55a;
+  --green-text: #3cc777;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.25);
+  --nav-h: 92px;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: #000;
 }
 
 body {
   margin: 0;
-  background-color: #000;
+  background: #000;
   color: #fff;
+  font-family: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+::selection { background: var(--red); color: #fff; }
 
-::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #000; }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: #555; }
 
-img { max-width: 100%; height: auto; }
-video { max-width: 100%; height: auto; }
+img, video { max-width: 100%; }
 
-/* ── Particles.js background ── */
-#particles-js {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-#particles-js canvas {
-  display: block;
-  pointer-events: all;
-}
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* ── Film grain overlay ── */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+@layer components {
+  /* Horizontal page padding used by every section */
+  .px-site { @apply px-5 md:px-12; }
+
+  /* Small uppercase label above titles */
+  .kicker { @apply text-xs font-semibold uppercase tracking-[0.24em]; }
+
+  /* Big poster title — Anton */
+  .display { @apply font-anton font-normal uppercase leading-[0.84]; }
+
+  /* Editorial italic — Instrument Serif */
+  .serif-i { @apply font-serif italic; }
+
+  /* Primary pill button (white → green on hover) */
+  .btn {
+    @apply inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-white px-[26px] text-[15px] font-semibold text-black transition-colors duration-300 hover:bg-green hover:text-white;
+  }
+  /* Outline pill button */
+  .btn-ghost {
+    @apply inline-flex min-h-[52px] items-center gap-2.5 rounded-full px-6 text-[15px] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.55)] transition-colors duration-300 hover:bg-white hover:text-black;
+  }
+
+  .link-dim { @apply text-white/75 transition-colors duration-200 hover:text-white; }
+
+  /* Image wrapper that zooms its image on hover */
+  .zoom { @apply overflow-hidden; }
+  .zoom img, .zoom video { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .zoom:hover img, .zoom:hover video { transform: scale(1.05); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-/* Scale-down of main page content (navbar and footer excluded). */
-/* Lower --page-zoom = more zoomed out. The hero compensates for this value */
-/* so it always fills the viewport regardless of how far it is zoomed out. */
-:root {
-  --page-zoom: 0.82;
-}
-.page-zoom {
-  zoom: var(--page-zoom);
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

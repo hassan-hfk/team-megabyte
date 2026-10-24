@@ -1,201 +1,75 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Navbar from '@/components/site/Navbar';
+import Footer from '@/components/site/Footer';
+import PageHero from '@/components/site/PageHero';
+import ClipTrio from '@/components/site/ClipTrio';
+import SeasonRail from '@/components/competitions/SeasonRail';
+import TitlesByYear from '@/components/awards/TitlesByYear';
+import Reveal from '@/components/ui/Reveal';
+import { clips } from '@/data/media';
+import { site } from '@/data/site';
 
-import { motion } from 'framer-motion';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-
-const competitions = [
-  {
-    year: '2024',
-    event: 'RoboWars Asia Championship',
-    location: 'Kuala Lumpur, Malaysia',
-    result: '1st Place',
-    resultType: 'winner',
-    robot: 'MEGABYTE V-3',
-    image: '/images/competition.jpeg',
-    description: 'Our most dominant performance to date. V-3 tore through 8 opponents in the bracket, with zero losses in the group stage. The final lasted just 47 seconds.',
-  },
-  {
-    year: '2024',
-    event: 'Pakistan RoboWar Open',
-    location: 'Lahore, Pakistan',
-    result: '1st Place',
-    resultType: 'winner',
-    robot: 'MEGABYTE V-2',
-    image: '/images/Robots/Megabyte_V2.jpg',
-    description: 'A dominant run through the heavyweight bracket. V-2 showed exactly why it earned our first podium — relentless, fast, and impossible to stop.',
-  },
-  {
-    year: '2023',
-    event: 'RoboWar India Invitational',
-    location: 'New Delhi, India',
-    result: 'Finalist',
-    resultType: 'finalist',
-    robot: 'MEGABYTE V-2',
-    image: '/images/Robots/Megabyte_V2.jpg',
-    description: 'A hard-fought campaign ended in the final when V-2 suffered a drive system failure in the last 30 seconds while leading. The crowd still chanted our name walking off.',
-  },
-  {
-    year: '2023',
-    event: 'NUST Engineering Fest',
-    location: 'Islamabad, Pakistan',
-    result: '1st Place',
-    resultType: 'winner',
-    robot: 'PAPPU WEHSHI',
-    image: '/images/competition.jpeg',
-    description: 'Pappu Wehshi was untouchable in the featherweight category — winning all 5 bouts by knockout with an average fight time of under 90 seconds.',
-  },
-  {
-    year: '2022',
-    event: 'LUMS Battle Bots',
-    location: 'Lahore, Pakistan',
-    result: '2nd Place',
-    resultType: 'finalist',
-    robot: 'MEGABYTE V-1',
-    image: '/images/Robots/Megabyte_V1.jpg',
-    description: 'Our very first competition. A learning curve that hardened the team and revealed exactly what V-1 needed to evolve. Every scar had a lesson.',
-  },
-];
-
-const grouped = competitions.reduce<Record<string, typeof competitions>>((acc, comp) => {
-  if (!acc[comp.year]) acc[comp.year] = [];
-  acc[comp.year].push(comp);
-  return acc;
-}, {});
-
-const years = Object.keys(grouped).sort((a, b) => Number(b) - Number(a));
+export const metadata: Metadata = {
+  title: 'Competitions',
+  description: 'Every bracket, every cage, every result — Team Megabyte in competition, from NASCON and NERC to ENIM Robot 10 in Tunisia.',
+};
 
 export default function CompetitionsPage() {
   return (
-    <div className="text-white min-h-screen relative z-10">
+    <>
       <Navbar />
+      <main>
+        <PageHero
+          media={{ type: 'video', src: clips.competitionsHero.src, poster: clips.competitionsHero.poster }}
+          kicker="Season after season"
+          title="Competitions"
+          lead="Every bracket, every cage, every result."
+        />
 
-      {/* Hero */}
-      <section style={{ minHeight: 'calc(100vh - 64px)', marginTop: '64px' }} className="px-6 md:px-8 flex flex-col justify-center items-center text-center">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}
-          className="text-xs tracking-[0.4em] text-gray-500 uppercase mb-4 md:mb-6">
-          Battle Record
-        </motion.p>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-          className="text-6xl sm:text-7xl md:text-9xl font-bold tracking-tight">
-          ARENA
-        </motion.h1>
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.5 }}
-          className="mt-8 md:mt-10 text-base sm:text-lg md:text-xl text-gray-400 leading-relaxed max-w-[700px]">
-          Every competition is a test. Every arena is our classroom.
-          Here's the full record of where Team Megabyte has fought, bled, and triumphed.
-        </motion.p>
-      </section>
+        <section className="px-site py-24 md:py-32">
+          <Reveal>
+            <p className="m-0 max-w-[1180px] font-serif text-[clamp(32px,4.2vw,64px)] leading-[1.12]">
+              Since 2022 we&apos;ve fought in brackets across Pakistan — and in 2025 we took the{' '}
+              <span className="font-anton uppercase text-green-text">flag</span> abroad and brought a{' '}
+              <span className="font-anton uppercase text-red">title</span> home.
+            </p>
+          </Reveal>
+        </section>
 
-      {/* Stats Bar */}
-      <section className="px-6 md:px-8 pb-16 md:pb-24">
-        <div className="max-w-[1400px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-2 md:grid-cols-4 border border-gray-800 divide-x divide-y md:divide-y-0 divide-gray-800">
-            {[
-              { label: 'Competitions', value: '12+' },
-              { label: 'Countries', value: '4' },
-              { label: 'Total Wins', value: '39' },
-              { label: 'Championships', value: '6' },
-            ].map((stat) => (
-              <div key={stat.label} className="px-4 md:px-10 py-6 md:py-8 text-center">
-                <p className="text-4xl md:text-5xl font-bold mb-1 md:mb-2">{stat.value}</p>
-                <p className="text-xs text-gray-500 tracking-widest uppercase">{stat.label}</p>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+        <SeasonRail />
+        <ClipTrio
+          lead="2022 → 2025,"
+          title="The journey"
+          text="Three cuts from the road so far — the night brackets, Hi-RoboTec, and one hit slowed right down. Turn the sound on."
+          clips={[clips.journeySeason, clips.journeyHirobotec, clips.slowmo]}
+          tinted
+        />
+        <ClipTrio
+          lead="Under"
+          title="the lights"
+          text="Floodlights, a cage wrapped in people and a knockout in the final seconds. This is what we build for."
+          clips={[clips.koLights, clips.softecCrowd, clips.showdown]}
+          tinted={false}
+        />
+        <TitlesByYear />
 
-      {/* Timeline */}
-      <section className="py-8 md:py-16 px-6 md:px-8 pb-20 md:pb-32">
-        <div className="max-w-[800px] mx-auto">
-          {years.map((year, yi) => (
-            <div key={year} className="flex gap-0 md:gap-12">
-
-              {/* Left: year dot + line */}
-              <div className="hidden md:flex flex-col items-center w-20 shrink-0">
-                <motion.div initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }} transition={{ duration: 0.4 }}
-                  className="mt-1">
-                  <div className="w-4 h-4 rounded-full bg-white" />
-                </motion.div>
-                <div className="w-px mt-2 flex-1" style={{
-                  background: yi === years.length - 1
-                    ? 'linear-gradient(to bottom, #4b5563, transparent)'
-                    : '#374151',
-                }} />
-              </div>
-
-              {/* Right: year + cards */}
-              <div className="flex-1 pb-20">
-                <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }} transition={{ duration: 0.5 }}
-                  className="flex items-center gap-4 md:gap-6 mb-8 md:mb-10">
-                  <span className="text-4xl md:text-6xl font-bold text-white">{year}</span>
-                  <div className="flex-1 h-px bg-gray-800" />
-                </motion.div>
-
-                <div className="space-y-6">
-                  {grouped[year].map((comp, ci) => (
-                    <motion.div
-                      key={comp.event}
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: ci * 0.1 }}
-                      className="group border border-gray-800 hover:border-white transition-all duration-500 overflow-hidden"
-                    >
-                      {/* Image */}
-                      <div className="relative w-full overflow-hidden">
-                        <img
-                          src={comp.image}
-                          alt={comp.event}
-                          className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700"
-                        />
-                        {/* Result badge */}
-                        <span className={`absolute top-4 right-4 text-xs font-semibold tracking-widest uppercase px-3 py-1.5 rounded-full ${
-                          comp.resultType === 'winner'
-                            ? 'bg-white text-black'
-                            : 'bg-black/70 backdrop-blur-sm border border-gray-500 text-white'
-                        }`}>
-                          {comp.result}
-                        </span>
-                      </div>
-
-                      {/* Content */}
-                      <div className="p-6 md:p-8">
-                        <h3 className="text-xl sm:text-2xl font-bold mb-1">{comp.event}</h3>
-                        <p className="text-gray-500 text-xs tracking-wider uppercase mb-4">{comp.location}</p>
-                        <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-5">{comp.description}</p>
-                        <div className="pt-4 border-t border-gray-800 flex items-center gap-2">
-                          <svg className="w-3.5 h-3.5 text-gray-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" />
-                          </svg>
-                          <span className="text-xs text-gray-500 tracking-widest uppercase">{comp.robot}</span>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+        <section className="px-site border-t border-white/20 py-28 text-center md:py-36">
+          <Reveal>
+            <p className="serif-i m-0 text-[clamp(28px,3vw,44px)] text-white/80">Running an event?</p>
+            <h2 className="display m-0 mt-3 text-[clamp(64px,9vw,140px)]">Invite us to fight</h2>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a href={`mailto:${site.email}?subject=Event%20invitation`} className="btn">
+                Get in touch
+              </a>
+              <Link href="/robots" className="btn-ghost">
+                Meet the machines
+              </Link>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 md:py-32 px-6 md:px-8 text-center border-t border-gray-800">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <h2 className="text-4xl font-bold mb-4">The next battle is coming.</h2>
-          <p className="text-gray-500 text-lg mb-10">Stay updated on our upcoming competitions.</p>
-          <a href="/sponsors" className="inline-block bg-white text-black px-8 py-3.5 rounded-full text-sm font-semibold hover:bg-gray-200 transition-all duration-300">
-            Support the Team
-          </a>
-        </motion.div>
-      </section>
-
+          </Reveal>
+        </section>
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

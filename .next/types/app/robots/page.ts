@@ -1,4 +1,4 @@
-// File: C:\Users\HFK\Desktop\Hassan-Dev-Test\team-megabyte\team-megabyte\app\robots\page.tsx
+// File: /home/hfk/Desktop/Hassan-Dev-Test/team-megabyte/app/robots/page.tsx
 import * as entry from '../../../../app/robots/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
